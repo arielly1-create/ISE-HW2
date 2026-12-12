@@ -92,7 +92,7 @@ public class BigramModel {
             while (nextIndex < vocabulary.length && (line = reader.readLine()) != null) {
                 nextIndex = addWordsFromLine(vocabulary, line, nextIndex);
             }
-            return Arrays.copyOf(vocabulary, nextIndex);
+            return nextIndex == MAX_VOCABULARY_SIZE ? vocabulary : Arrays.copyOf(vocabulary, nextIndex);
         }
     }
 
