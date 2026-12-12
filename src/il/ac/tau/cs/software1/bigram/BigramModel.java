@@ -1,9 +1,14 @@
 package il.ac.tau.cs.software1.bigram;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Locale;
 
 public class BigramModel {
+
     public static final int MAX_VOCABULARY_SIZE = 14500;
     public static final String VOC_FILE_SUFFIX = ".voc";
     public static final String COUNTS_FILE_SUFFIX = ".counts";
@@ -79,8 +84,36 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        // TODO: implement
-        return null;
+        try (BufferedReader reader = getBufferedReader(fileName)) {
+            String[] vocabulary = new String[MAX_VOCABULARY_SIZE];
+
+            String line;
+            int nextIndex = 0;
+            while (nextIndex < vocabulary.length && (line = reader.readLine()) != null) {
+                nextIndex = addWordsFromLine(vocabulary, line, nextIndex);
+            }
+            return Arrays.copyOf(vocabulary, nextIndex);
+        }
+    }
+
+    private BufferedReader getBufferedReader(String fileName) throws IOException {
+        File file = new File(fileName);
+        return new BufferedReader(new FileReader(file));
+    }
+
+    private int addWordsFromLine(String[] vocabulary, String line, int nextIndex) {
+        for (String word : line.trim().split("\\s+")) {
+            if (nextIndex == vocabulary.length) {
+                break;
+            }
+
+            String normalizedWord = normalizeWord(word);
+            if (normalizedWord != null
+                    && findIndex(vocabulary, normalizedWord) == ELEMENT_NOT_FOUND) {
+                vocabulary[nextIndex++] = normalizedWord;
+            }
+        }
+        return nextIndex;
     }
 
     /*
