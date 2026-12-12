@@ -10,8 +10,7 @@ public class PacmanPlayer extends PacmanGameObject {
 
     protected int score = 0;
 
-    // TODO (Question 9): add a private field of type InventoryComponent, and initialize it
-    InventoryComponent inventoryComponent = new InventoryComponent();
+    private InventoryComponent inventoryComponent = new InventoryComponent();
 
     public PacmanPlayer(PacmanGridComponent initialPosition) {
         super(initialPosition);
@@ -54,7 +53,6 @@ public class PacmanPlayer extends PacmanGameObject {
                 bonus.getTransformComponent().position = inventoryComponent.getInventoryPosition();
                 inventoryComponent.getInventory().collect((Collectible) bonus);
                 addScore(bonus.bonusScore);
-
             }
         }
     }
